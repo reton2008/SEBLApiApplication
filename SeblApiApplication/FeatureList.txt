@@ -1,0 +1,20 @@
+﻿1. Secure Login
+2. Used salt for login 
+3. Api acess history
+4. Anti Brutforst 
+5. Anti Cross Site
+6. Cross Site Request Forgery
+7. Cross Site Scripting
+8. API access RATE LIMITINNG
+9. Authentication API GetWay
+10. API getway history
+
+
+DataBase_Connection_string Pattern: (Encrpted)
+		data source=(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.17.250.67)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=misdb)));password=cpoint;user id=cpoint;Incr Pool Size=5;Decr Pool Size=2;
+
+JWT Key: is not encrypted
+
+Ad server Configuration:  (Encrypted)
+LDAP 
+    Path Pattern: LDAP://citizensbankbd.com
