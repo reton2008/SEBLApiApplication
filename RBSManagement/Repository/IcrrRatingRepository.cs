@@ -193,8 +193,7 @@ namespace RBSManagement.Repository
 
                 var param = new OracleDynamicParameters();
                 // Get the logged-in user's branch
-                string branchId = _getLogedInUserInfo.getLogedInUserInfo()?._branch_id ?? "0000";
-
+                string branchId = _getLogedInUserInfo.getLogedInUserInfo()?._branch_id ?? "0000";               
 
                 param.Add("p_branch_id", OracleDbType.Varchar2, ParameterDirection.Input, branchId);
                 param.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
@@ -308,7 +307,7 @@ namespace RBSManagement.Repository
                 param.Add("p_rating_date", OracleDbType.Date, ParameterDirection.Input,
                     string.IsNullOrWhiteSpace(model.RatingDate)
                         ? (DateTime?)null
-                        : DateTime.Parse(model.RatingDate, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal));
+                        : DateTime.ParseExact(model.RatingDate, "dd/MM/yyyy", CultureInfo.InvariantCulture));
                 param.Add("p_rating_id", OracleDbType.Decimal, ParameterDirection.Input, model.RatingId);
                 param.Add("p_rating_score", OracleDbType.Decimal, ParameterDirection.Input, model.RatingScore);
                 param.Add("p_remarks", OracleDbType.Varchar2, ParameterDirection.Input, model.Remarks);
