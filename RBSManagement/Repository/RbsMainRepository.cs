@@ -105,6 +105,9 @@ namespace RBSManagement.Repository
                                  sheetId == 0 ? (object)DBNull.Value : sheetId);
                 param.Add("presult", OracleDbType.RefCursor, ParameterDirection.Output);
 
+                string loggedInDeptId = _getLogedInUserInfo.getLogedInUserInfo()._dept_id;
+                //string loggedInDeptId = "001";
+
                 string spName = _appSettings.DbPrefixCmis + "pkg_rbs_reporting.rsp_rbs_main";
 
                 var resultSet = _dbConnectionCmis.Db.Query(spName, param, commandType: CommandType.StoredProcedure).ToList();
@@ -136,6 +139,11 @@ namespace RBSManagement.Repository
                         info.CoaId = result.COA_ID == null ? 0 : Convert.ToInt32(result.COA_ID);
                         info.SysGenFlag = result.SYS_GEN_FLAG == null ? 0 : Convert.ToInt32(result.SYS_GEN_FLAG);
                         info.EnableFlag = result.ENABLE_FLAG == null ? 0 : Convert.ToInt32(result.ENABLE_FLAG);
+
+
+                        info.EmpDeptId = result.EMP_DEPT_ID?.ToString();
+                        // Compare and return true/false
+                        info.IsDeptMatched = loggedInDeptId?.Trim() == info.EmpDeptId?.Trim();
                     }
                     else if (templateId == 1 && (sheetId == 8 || sheetId == 10))
                     {
@@ -156,6 +164,10 @@ namespace RBSManagement.Repository
                         info.SysGenFlag = result.SYS_GEN_FLAG == null ? 0 : Convert.ToInt32(result.SYS_GEN_FLAG);
                         info.EnableFlag = result.ENABLE_FLAG == null ? 0 : Convert.ToInt32(result.ENABLE_FLAG);
 
+
+                        info.EmpDeptId = result.EMP_DEPT_ID?.ToString();
+                        // Compare and return true/false
+                        info.IsDeptMatched = loggedInDeptId?.Trim() == info.EmpDeptId?.Trim();
                     }
                     else if (templateId == 4)
                     {
@@ -174,6 +186,10 @@ namespace RBSManagement.Repository
                         info.CoaId = result.COA_ID == null ? 0 : Convert.ToInt32(result.COA_ID);
                         info.SysGenFlag = result.SYS_GEN_FLAG == null ? 0 : Convert.ToInt32(result.SYS_GEN_FLAG);
                         info.EnableFlag = result.ENABLE_FLAG == null ? 0 : Convert.ToInt32(result.ENABLE_FLAG);
+
+                        info.EmpDeptId = result.EMP_DEPT_ID?.ToString();
+                        // Compare and return true/false
+                        info.IsDeptMatched = loggedInDeptId?.Trim() == info.EmpDeptId?.Trim();
                     }
                     else if (templateId == 2)
                     {
@@ -197,6 +213,10 @@ namespace RBSManagement.Repository
                         info.No_Of_Salary_Acc_Linked = result.NO_OF_SALARY_ACC_LINKED == null ? 0 : Convert.ToInt32(result.NO_OF_SALARY_ACC_LINKED);
                         info.Total_Deposit_By_Employees = result.TOTAL_DEPOSIT_BY_EMPLOYEES == null ? 0 : Convert.ToDecimal(result.TOTAL_DEPOSIT_BY_EMPLOYEES);
 
+                        info.EmpDeptId = result.EMP_DEPT_ID?.ToString();
+                        // Compare and return true/false
+                        info.IsDeptMatched = loggedInDeptId?.Trim() == info.EmpDeptId?.Trim();
+
                     }
                     else
                     {
@@ -217,6 +237,11 @@ namespace RBSManagement.Repository
                         info.CoaId = result.COA_ID == null ? 0 : Convert.ToInt32(result.COA_ID);
                         info.SysGenFlag = result.SYS_GEN_FLAG == null ? 0 : Convert.ToInt32(result.SYS_GEN_FLAG);
                         info.EnableFlag = result.ENABLE_FLAG == null ? 0 : Convert.ToInt32(result.ENABLE_FLAG);
+
+
+                        info.EmpDeptId = result.EMP_DEPT_ID?.ToString();
+                        // Compare and return true/false
+                        info.IsDeptMatched = loggedInDeptId?.Trim() == info.EmpDeptId?.Trim();
 
                     }
                     reportList.Add(info);

@@ -34,6 +34,7 @@ namespace CommonLibrary.Repository
             _user_info._last_name = _httpContextAccessor.HttpContext?.User.FindFirstValue("lastname");
             _user_info._cbs_user_id = _httpContextAccessor.HttpContext?.User.FindFirstValue("cbs_user_id");
             _user_info._branch_id = _httpContextAccessor.HttpContext?.User.FindFirstValue("BranchId");
+            _user_info._dept_id = _httpContextAccessor.HttpContext?.User.FindFirstValue("DeptId");
             return _user_info;
         }
         /********************************************************************************************************************/

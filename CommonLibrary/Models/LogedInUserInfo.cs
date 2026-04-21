@@ -17,6 +17,7 @@ namespace CommonLibrary.Models
         public string _cbs_user_id { get; set; }
 
         public string _branch_id { get; set; }
+        public string _dept_id { get; set; }
 
     }
 }
