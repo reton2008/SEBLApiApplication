@@ -195,6 +195,9 @@ namespace RBSManagement.Repository
                 // Get the logged-in user's branch
                 string branchId = _getLogedInUserInfo.getLogedInUserInfo()?._branch_id ?? "0000";
                 
+
+
+
                 param.Add("p_branch_id", OracleDbType.Varchar2, ParameterDirection.Input, branchId);
                 param.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
 
