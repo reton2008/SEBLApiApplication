@@ -32,6 +32,9 @@ namespace RBSManagement.Models
         public int SysGenFlag { get; set; }
         public int EnableFlag { get; set; }
 
+        public string EmpDeptId { get; set; }
+        public bool IsDeptMatched { get; set; }
+
 
 
         public int Serial { get; set; }

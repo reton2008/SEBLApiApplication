@@ -32,6 +32,7 @@
     <ProjectReference Include="..\CommonLibrary\CommonLibrary.csproj" />
     <ProjectReference Include="..\DbConnection\DbConnection.csproj" />
     <ProjectReference Include="..\DocumentManagement\DocumentManagement.csproj" />
+    <ProjectReference Include="..\LoanDashboard\LoanDashboard.csproj" />
     <ProjectReference Include="..\LogInManagement\LogInManagement.csproj" />
     <ProjectReference Include="..\RBSManagement\RBSManagement.csproj" />
     <ProjectReference Include="..\UserManagement\UserManagement.csproj" />

@@ -78,7 +78,8 @@ using UserManagement.Repository.IRepository;
     //string connectionString = builder.Configuration.GetValue<string>("ConnectionStrings:DatabaseConnection");
     string connectionString2 = en.Decryption(builder.Configuration.GetValue<string>("ConnectionStrings:DatabaseConnection2"));
     string connectionString3 = en.Decryption(builder.Configuration.GetValue<string>("ConnectionStrings:DatabaseConnection3"));
-    if (!string.IsNullOrEmpty(oracleVersion))
+    string connectionString4 = en.Decryption(builder.Configuration.GetValue<string>("ConnectionStrings:DatabaseConnection4"));
+if (!string.IsNullOrEmpty(oracleVersion))
     {
         builder.Services.AddDbContext<DatabaseContext>(o => o.UseOracle(connectionString, options => options
                                                      .UseOracleSQLCompatibility(oracleVersion)));
@@ -109,7 +110,17 @@ using UserManagement.Repository.IRepository;
         builder.Services.AddDbContext<DatabaseContext>(o => o.UseOracle(connectionString3));
     }
 
-    var readConnString = new DatabaseContextReadOnly(connectionString);
+if (!string.IsNullOrEmpty(oracleVersion))
+{
+    builder.Services.AddDbContext<DatabaseContext>(o => o.UseOracle(connectionString4, options => options
+                                                 .UseOracleSQLCompatibility(oracleVersion)));
+}
+else
+{
+    builder.Services.AddDbContext<DatabaseContext>(o => o.UseOracle(connectionString4));
+}
+
+var readConnString = new DatabaseContextReadOnly(connectionString);
     builder.Services.AddSingleton<DatabaseContextReadOnly>(provider => readConnString);
 
 var readConnString2 = new DatabaseContextReadOnly2(connectionString2);
@@ -117,6 +128,9 @@ builder.Services.AddSingleton<DatabaseContextReadOnly2>(provider => readConnStri
 
 var readConnString3 = new DatabaseContextReadOnly3(connectionString3);
     builder.Services.AddSingleton<DatabaseContextReadOnly3>(provider => readConnString3);
+
+var readConnString4 = new DatabaseContextReadOnly4(connectionString4);
+builder.Services.AddSingleton<DatabaseContextReadOnly4>(provider => readConnString4);
 
 /************************************************************************************************************************/
 /******************************************* Coockie Configuration **********************************************************/

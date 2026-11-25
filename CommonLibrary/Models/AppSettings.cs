@@ -11,5 +11,6 @@ namespace CommonLibrary.Models
         public string DbPrefix { get; set; }
         public string DbPrefixSeblmis { get; set; }
         public string DbPrefixCmis { get; set; }
+        public string DbPrefixCmisReporting { get; set; }
     }
 }

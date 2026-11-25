@@ -7,6 +7,8 @@ using CommonLibrary.Repository.IRepository;
 using cPointWebService.Data;
 using DocumentManagement.Repository;
 using DocumentManagement.Repository.IRepository;
+using LoanDashboard.Repository;
+using LoanDashboard.Repository.IRepository;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Options;
@@ -61,6 +63,7 @@ namespace cPointWebService.Services
             services.AddScoped<IMultiDbReportExecutor, MultiDbReportExecutor>();
             services.AddScoped<IDynamicDbConnectionFactory, DynamicDbConnectionFactory>();
             services.AddScoped<IReportExecutor, GenericReportExecutor>();
+            services.AddScoped<ILoanDashBoard, LoanDashboardRepository>();
 
         }
 

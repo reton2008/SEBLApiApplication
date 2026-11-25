@@ -422,234 +422,6 @@ namespace RBSManagement.Repository
         }
         /********************************************************************************************************************/
 
-        ///********************************************************************************************************************/
-        //public List<get_bankGuarantee_info> getBankGuaranteeInfo()
-        //{
-        //    try
-        //    {
-        //        // ======================
-        //        // 1? FETCH GUARANTEE INFO (CMIS)
-        //        // ======================
-        //        var param1 = new OracleDynamicParameters();
-        //        param1.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spGuarantee = _appSettings.DbPrefixCmis + "pkg_mis_bg.fsp_get_manual_bg_info";
-
-        //        var guaranteeList = _dbConnectionCmis.Db
-        //            .Query(spGuarantee, param1, commandType: CommandType.StoredProcedure)
-        //            .ToList();
-
-
-        //        // ======================
-        //        // 2? FETCH BRANCH LIST (ULTIMUS)
-        //        // ======================
-        //        var param2 = new OracleDynamicParameters();
-        //        param2.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spBranch = _appSettings.DbPrefixCmis + "pkg_mis_system.fsp_get_branch";
-
-        //        var branchList = _dbConnection.Db
-        //            .Query(spBranch, param2, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                BRANCH_ID = x.BRANCH_ID?.ToString(),
-        //                BRANCH_NAME = x.BRANCH_NM?.ToString()
-        //            })
-        //            .ToList();
-
-        //        // ======================
-        //        // 3 FETCH CUSTOMER LIST (ULTIMUS)
-        //        // ======================
-
-        //        var param3 = new OracleDynamicParameters();
-        //        param3.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spCustomer = _appSettings.DbPrefixCmis + "pkg_mis_bg.get_customer_info";
-
-        //        var customerList = _dbConnection.Db
-        //            .Query(spCustomer, param3, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                CUSTOMER_ID = x.CUSTOMER_ID?.ToString(),
-        //                CUSTOMER_FULL_NM = x.CUSTOMER_FULL_NM?.ToString()
-        //            })
-        //            .ToList();
-
-        //        // ======================
-        //        // 4 FETCH CUSTOMER GROUP LIST (ULTIMUS)
-        //        // ======================
-        //        //pkg_mis_bg.get_customer_group_info
-        //        var param4 = new OracleDynamicParameters();
-        //        param4.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spCustomerGroup = _appSettings.DbPrefixCmis + "pkg_mis_bg.get_customer_group_info";
-
-        //        var customerGroupList = _dbConnection.Db
-        //            .Query(spCustomerGroup, param4, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                GROUP_ID = x.GROUP_ID?.ToString(),
-        //                GROUP_NM = x.GROUP_NM?.ToString()
-        //            })
-        //            .ToList();
-
-
-        //        // ======================
-        //        // 5 FETCH COUNTRY LIST (ULTIMUS)
-        //        // ======================
-        //        //pkg_mis_system.fsp_get_country
-        //        var param5 = new OracleDynamicParameters();
-        //        param5.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spCustomerCountry = _appSettings.DbPrefixCmis + "pkg_mis_system.fsp_get_country";
-
-        //        var countryList = _dbConnection.Db
-        //            .Query(spCustomerCountry, param5, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                COUNTRY_ID = x.COUNTRY_ID?.ToString(),
-        //                COUNTRY_NM = x.COUNTRY_NM?.ToString()
-        //            })
-        //            .ToList();
-
-        //        // ======================
-        //        // 6 FETCH GUARANTEE PRODUCT LIST (ULTIMUS)
-        //        // ======================
-        //        //pkg_mis_bg.fsp_get_bg_prd_info
-        //        var param6 = new OracleDynamicParameters();
-        //        param6.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spGuaranteePrd = _appSettings.DbPrefixCmis + "pkg_mis_bg.fsp_get_bg_prd_info";
-
-        //        var guaranteePrdList = _dbConnection.Db
-        //            .Query(spGuaranteePrd, param6, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                GUR_PRD_ID = x.GUR_PRD_ID?.ToString(),
-        //                GUR_PRD_NM = x.GUR_PRD_NM?.ToString()
-        //            })
-        //            .ToList();
-
-        //        // ======================
-        //        // 7 FETCH GUARANTEE TYPE LIST (ULTIMUS)
-        //        // ======================
-        //        //pkg_mis_bg.fsp_get_bg_type_info
-        //        var param7 = new OracleDynamicParameters();
-        //        param7.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spGuaranteeType = _appSettings.DbPrefixCmis + "pkg_mis_bg.fsp_get_bg_type_info";
-
-        //        var guaranteeTypeList = _dbConnection.Db
-        //            .Query(spGuaranteeType, param7, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                GUR_TYPE_ID = x.GUR_TYPE_ID?.ToString(),
-        //                GUR_TYPE_NM = x.GUR_TYPE_NM?.ToString()
-        //            })
-        //            .ToList();
-
-        //        // ======================
-        //        // 8 FETCH CURRENCY LIST (ULTIMUS)
-        //        // ======================
-        //        //pkg_mis_system.fsp_get_currency
-        //        var param8 = new OracleDynamicParameters();
-        //        param8.Add("p_result", OracleDbType.RefCursor, ParameterDirection.Output);
-
-        //        string spCurrency = _appSettings.DbPrefixCmis + "pkg_mis_system.fsp_get_currency";
-
-        //        var currencyList = _dbConnection.Db
-        //            .Query(spCurrency, param8, commandType: CommandType.StoredProcedure)
-        //            .Select(x => new
-        //            {
-        //                CURRENCY_ID = x.CURRENCY_ID?.ToString(),
-        //                CURRENCY_FULL_NM = x.CURRENCY_FULL_NM?.ToString()
-        //            })
-        //            .ToList();
-
-        //        // ======================
-        //        //  JOIN BOTH USING LINQ
-        //        // ======================
-        //        var finalList =
-        //            (from g in guaranteeList
-        //             join b in branchList
-        //             on g.BRANCH_ID?.ToString() equals b.BRANCH_ID into gj
-        //             from x in gj.DefaultIfEmpty()
-
-        //             join c in customerList
-        //             on g.APPL_CUST_ID?.ToString() equals c.CUSTOMER_ID into gc
-        //             from customer in gc.DefaultIfEmpty()
-
-        //             join cg in customerGroupList
-        //             on g.APPL_CUST_GRP_ID?.ToString() equals cg.GROUP_ID into gcg
-        //             from customerGroup in gcg.DefaultIfEmpty()
-
-        //             join cu in countryList
-        //             on g.BENF_CUST_COUNTRY?.ToString() equals cu.COUNTRY_ID into gco
-        //             from country in gco.DefaultIfEmpty()
-
-        //             join cgp in guaranteePrdList
-        //             on g.GUR_PRD_ID?.ToString() equals cgp.GUR_PRD_ID into gcgp
-        //             from guaranteePrd in gcgp.DefaultIfEmpty()
-
-        //             join cgt in guaranteeTypeList
-        //             on g.GUR_TYPE_ID?.ToString() equals cgt.GUR_TYPE_ID into gcgt
-        //             from guaranteeType in gcgt.DefaultIfEmpty()
-
-        //             join cc in currencyList
-        //             on g.CURRENCY_ID?.ToString() equals cc.CURRENCY_ID into gcc
-        //             from currency in gcc.DefaultIfEmpty()
-
-        //             select new get_bankGuarantee_info
-        //             {
-        //                 guarantee_id = g.GUARANTEE_ID == null ? 0 : Convert.ToInt32(g.GUARANTEE_ID),
-        //                 branch_id = g.BRANCH_ID?.ToString() ?? "",
-        //                 branch_name = x?.BRANCH_NAME ?? "",
-
-        //                 appl_cust_id = g.APPL_CUST_ID?.ToString() ?? "",
-        //                 appl_cust_name = customer?.CUSTOMER_FULL_NM ?? "",
-
-        //                 appl_cust_grp_id = g.APPL_CUST_GRP_ID?.ToString() ?? "",
-        //                 appl_cust_grp_name = customerGroup?.GROUP_NM ?? "",
-
-        //                 benf_name = g.BENF_NAME?.ToString() ?? "",
-        //                 benf_cust_add = g.BENF_CUST_ADD?.ToString() ?? "",
-
-        //                 benf_cust_country = g.BENF_CUST_COUNTRY?.ToString() ?? "",
-        //                 benf_cust_country_name = country?.COUNTRY_NM ?? "",
-
-        //                 gur_prd_id = g.GUR_PRD_ID?.ToString() ?? "",
-        //                 gur_prd_name = guaranteePrd?.GUR_PRD_NM ?? "",
-
-        //                 gur_type_id = g.GUR_TYPE_ID?.ToString() ?? "",
-        //                 gur_type_name = guaranteeType?.GUR_TYPE_NM ?? "",
-
-        //                 currency_id = g.CURRENCY_ID?.ToString() ?? "",
-        //                 currency_name = currency?.CURRENCY_FULL_NM ?? "",
-
-        //                 issue_date = (g.ISSUE_DATE as DateTime?)?.ToString("yyyy-MM-dd") ?? "",
-        //                 exp_date = (g.EXP_DATE as DateTime?)?.ToString("yyyy-MM-dd") ?? "",
-        //                 settlement_date = (g.SETTLEMENT_DATE as DateTime?)?.ToString("yyyy-MM-dd") ?? "",
-
-        //                 issued_amount_ccy = g.ISSUED_AMOUNT_CCY == null ? 0 : Convert.ToDecimal(g.ISSUED_AMOUNT_CCY),
-        //                 issued_amount_lcy = g.ISSUED_AMOUNT_LCY == null ? 0 : Convert.ToDecimal(g.ISSUED_AMOUNT_LCY),
-        //                 liability_issued = g.LIABILITY_ISSUED == null ? 0 : Convert.ToDecimal(g.LIABILITY_ISSUED),
-        //                 liability_reversed = g.LIABILITY_REVERSED == null ? 0 : Convert.ToDecimal(g.LIABILITY_REVERSED),
-        //                 margin_paid_amt = g.MARGIN_PAID_AMT == null ? 0 : Convert.ToDecimal(g.MARGIN_PAID_AMT),
-        //                 refunded_margin_amt = g.REFUNDED_MARGIN_AMT == null ? 0 : Convert.ToDecimal(g.REFUNDED_MARGIN_AMT),
-
-        //                 make_by = g.MAKE_BY?.ToString() ?? ""
-        //             })
-        //             .ToList();
-
-        //        return finalList;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw new Exception("Error fetching Bank Guarantee data: " + ex.Message);
-        //    }
-        //}
-        ///********************************************************************************************************************/
-
         /********************************************************************************************************************/
         public List<get_bankGuarantee_info> getBankGuaranteeDataList()
         {
@@ -723,7 +495,6 @@ namespace RBSManagement.Repository
         /********************************************************************************************************************/
 
         /********************************************************************************************************************/
-
         public QueryResult createUpdateBankGuarantee(bankGuarantee_info bankGuaranteeInfo)
         {
             var queryResults = new QueryResult();
@@ -769,11 +540,10 @@ namespace RBSManagement.Repository
             return queryResults;
         }
         /********************************************************************************************************************/
+
         /********************************************************************************************************************/
         public QueryResult UpdateBankGuarantee(bankGuarantee_info bankGuaranteeInfo)
         {
-            //var result = new QueryResult();
-
             try
             {
                 var param = new OracleDynamicParameters();
@@ -812,9 +582,10 @@ namespace RBSManagement.Repository
                 queryResults.error_msg = ex.Message;
             }
             return queryResults;
-            //throw new NotImplementedException();
+
         }
         /********************************************************************************************************************/
+
         /********************************************************************************************************************/
         public QueryResult DeleteBankGuarantee(decimal id)
         {
