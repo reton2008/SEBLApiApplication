@@ -25,6 +25,7 @@ namespace LoanDashboard.Models
         public decimal? OverdueAmount { get; set; }
 
         public int? InstallOverdueNo { get; set; }
+        public int? PastDueDays { get; set; }
         public string? ResheduleFlag { get; set; }
 
         public decimal? UpToCurrentMonth { get; set; }

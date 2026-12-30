@@ -7,13 +7,10 @@ namespace SeblApiApplication.Controllers.LoanDashboard
     [Route("api/[controller]")]
     [ApiController]
     public class LoanDashboardController : ControllerBase
-    {
-        
+    {      
         private readonly ILoanDashBoard _loanDashboardRepository;
-
         public LoanDashboardController( ILoanDashBoard loanDashBoard)
-        {
-            
+        {           
             _loanDashboardRepository = loanDashBoard;
         }
 
@@ -213,10 +210,6 @@ namespace SeblApiApplication.Controllers.LoanDashboard
                 });
             }
 
-            
-
-
-
             try
             {
                 var data = await _loanDashboardRepository.GetBranchWiseRescheduledClientListHavingOverdue(
@@ -238,6 +231,120 @@ namespace SeblApiApplication.Controllers.LoanDashboard
                 {
                     message = "Failed to retrieve top overdue clients.",
                     detail = ex.Message
+                });
+            }
+        }
+
+
+        [HttpGet("getBranchWiseRecoveryPosition")]
+        public async Task<IActionResult> GetBranchWiseRecoveryPosition(string transDate, string branchId, int? optionFlag)
+        {
+            if (string.Equals(branchId?.Trim(), "ALL", StringComparison.OrdinalIgnoreCase))
+            {
+                branchId = null;
+            }
+            if (optionFlag == 2)
+            {
+                optionFlag = null;
+            }
+            //  date is mandatory.
+            if (string.IsNullOrWhiteSpace(transDate))
+            {
+                return BadRequest(new
+                {
+                    message = "Reporting date is required."
+                });
+            }
+            try
+            {
+                var data = await _loanDashboardRepository.GetBranchWiseRecoveryPosition(
+                                                  transDate, branchId, optionFlag);
+                if (data == null || !data.Any())
+                {
+                    return NotFound(new
+                    {
+                        message = "No data found for the selected reporting date and branch."
+                    });
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                // Log the actual exception in production.
+                return StatusCode(500, new
+                {
+                    message = "Failed to retrieve top overdue clients.",
+                    detail = ex.Message
+                });
+            }
+        }
+
+
+        
+        [HttpGet("getBranchWiseSuspensePosition")]
+        public async Task<IActionResult> GetBranchWiseSuspensePosition(string transDate,string branchId, int? optionFlag)
+        {
+            if (string.Equals(branchId?.Trim(), "ALL", StringComparison.OrdinalIgnoreCase))
+            {
+                branchId = null;
+            }
+            if (optionFlag == 2)
+            {
+                optionFlag = null;
+            }
+            //  date is mandatory.
+            if (string.IsNullOrWhiteSpace(transDate))
+            {
+                return BadRequest(new
+                {
+                    message = "Reporting date is required."
+                });
+            }
+            try
+            {
+                var result = await _loanDashboardRepository.GetBranchWiseSuspensePosition(transDate, branchId,optionFlag);
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    ErrorCode = 1,
+                    ErrorMessage = ex.Message
+                });
+            }
+        }
+
+        //new
+        [HttpGet("getBranchWiseLoanDisbursementPosition")]
+        public async Task<IActionResult> GetLoanDisbursementPosition(string transDate, string branchId)
+        {
+            if (string.Equals(branchId?.Trim(), "ALL", StringComparison.OrdinalIgnoreCase))
+            {
+                branchId = null;
+            }
+            //  date is mandatory.
+            if (string.IsNullOrWhiteSpace(transDate))
+            {
+                return BadRequest(new
+                {
+                    message = "Reporting date is required."
+                });
+            }
+            try
+            {
+                var result = await _loanDashboardRepository.GetLoanDisbursementPosition(transDate, branchId);
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    ErrorCode = 1,
+                    ErrorMessage = ex.Message
                 });
             }
         }

@@ -51,12 +51,9 @@ namespace LoanDashboard.Repository
         private List<BranchLoanSummary> GetBranchLoanSummary(string branchId, string transDate)
         {
             var param = new OracleDynamicParameters();
-
             param.Add("PTRANS_DATE", OracleDbType.Varchar2, ParameterDirection.Input, transDate);
-
             param.Add("PBRANCH_ID", OracleDbType.Varchar2, ParameterDirection.Input,
-                       string.IsNullOrWhiteSpace(branchId) ? null : branchId);
-
+                string.IsNullOrWhiteSpace(branchId) ? null : branchId);
             param.Add("PRESULT", OracleDbType.RefCursor, ParameterDirection.ReturnValue);
 
             string query = @"
@@ -68,7 +65,6 @@ namespace LoanDashboard.Repository
                 END;";
 
             var resultSet = _dbConnectionCmisReporting.Db.Query<BranchLoanSummary>(query, param, commandType: CommandType.Text);
-
             return resultSet.ToList();
         }
 
@@ -497,9 +493,9 @@ namespace LoanDashboard.Repository
                     Serial = GetValue("SERIAL") == null
                         ? null
                         : Convert.ToInt32(GetValue("SERIAL")),
-                    BranchId = GetValue("BRANCH_ID")?.ToString(),
+                    BranchId = GetValue("BRANCH_ID")?.ToString(),//
                     BranchName = GetValue("BRANCH_NM")?.ToString(),
-                    AccountNo = GetValue("ACCOUNT_NO")?.ToString(),
+                    AccountNo = GetValue("ACCOUNT_NO")?.ToString(),//
                     CustomerId = GetValue("CUSTOMER_ID")?.ToString(),
                     GroupId = GetValue("GROUP_ID")?.ToString(),
                     ClientName = GetValue("CUSTOMER_NM")?.ToString(),
@@ -518,6 +514,7 @@ namespace LoanDashboard.Repository
                     InstallOverdueNo = GetValue("INSTALL_OVERDUE_NO") == null
                         ? null
                         : Convert.ToInt32(GetValue("INSTALL_OVERDUE_NO")),
+                    PastDueDays = Convert.ToInt32(GetValue("PAST_DUE_DAYS")),
                     ResheduleFlag = GetValue("RESHEDULE_FLAG")?.ToString(),
 
                     UpToCurrentMonth = GetValue("RECOVERY_CURRENT_MONTH") == null
@@ -651,6 +648,195 @@ namespace LoanDashboard.Repository
 
         }
 
-        #endregion
+        public async Task<IEnumerable<RecoveryPositionModel>> GetBranchWiseRecoveryPosition(string transDate, string branchId, int? optionFlag)
+        {
+            var param = new OracleDynamicParameters();
+            //optionFlag = null;
+
+            param.Add("ptrans_date", OracleDbType.Varchar2, ParameterDirection.Input, transDate);
+            param.Add("pbranch_id", OracleDbType.Varchar2, ParameterDirection.Input, branchId);
+            param.Add("poption", OracleDbType.Int32, ParameterDirection.Input, optionFlag);
+            param.Add("presult", OracleDbType.RefCursor, ParameterDirection.Output);
+
+            // Stored procedure name with CMIS Reporting schema prefix.
+            string spName = _appSettings.DbPrefixCmisReporting + "rsp_get_branch_ws_recovery_pos";
+
+
+            var resultSet = _dbConnectionCmisReporting.Db
+                .Query<dynamic>(spName, param, commandType: CommandType.StoredProcedure).ToList();
+
+            var result = resultSet.Select(row =>
+            {
+                var data = (IDictionary<string, object>)row;
+
+                object? GetValue(string column)
+                {
+                    return data.TryGetValue(column, out var value)
+                        && value != null
+                        && value != DBNull.Value
+                            ? value
+                            : null;
+                }
+
+                return new RecoveryPositionModel
+                {
+                    Serial = GetValue("SERIAL") == null
+                        ? null
+                        : Convert.ToInt32(GetValue("SERIAL")),
+                    BranchId = GetValue("BRANCH_ID")?.ToString(),
+                    BranchNm = GetValue("BRANCH_NM")?.ToString(),
+                    AccountNo = GetValue("ACCOUNT_NO")?.ToString(),
+                    AccountTitle = GetValue("ACCOUNT_TITLE")?.ToString(),
+                    ProductName = GetValue("PRODUCT_NM")?.ToString(),
+                    ExpiryDate = GetValue("EXPIRY_DT") == null
+                        ? null
+                        : Convert.ToDateTime(GetValue("EXPIRY_DT")),
+                    ClosingOsAmount = GetValue("CLOSING_OS_BAL_CCY") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("CLOSING_OS_BAL_CCY")) / Lakh,
+                    InstallOverdueNo = GetValue("INSTALL_OVERDUE_NO") == null
+                        ? null
+                        : Convert.ToInt32(GetValue("INSTALL_OVERDUE_NO")),
+                    ResheduleFlag = GetValue("RESHEDULE_FLAG")?.ToString(),
+
+                    UpToCurrentMonth = GetValue("RECOVERY_CURRENT_MONTH") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("RECOVERY_CURRENT_MONTH")) / Lakh,
+
+                    UpToCurrentYear = GetValue("RECOVERY_CURRENT_YEAR") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("RECOVERY_CURRENT_YEAR")) / Lakh,
+
+                    LastMonth = GetValue("RECOVERY_LAST_MONTH") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("RECOVERY_LAST_MONTH")) / Lakh,
+
+                    SecondLastMonth = GetValue("RECOVERY_SECOND_LAST_MONTH") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("RECOVERY_SECOND_LAST_MONTH")) / Lakh
+
+                };
+            }).ToList();
+
+            return result;
+        }
+
+
+        public async Task<IEnumerable<BranchWiseSuspensePositionModel>> GetBranchWiseSuspensePosition(string transDate,string branchId, int? optionFlag)
+        {
+            var param = new OracleDynamicParameters();
+
+            param.Add("ptrans_date", OracleDbType.Varchar2,ParameterDirection.Input, transDate);
+            param.Add("pbranch_id", OracleDbType.Varchar2,ParameterDirection.Input, branchId);
+            param.Add("poption", OracleDbType.Int32, ParameterDirection.Input, optionFlag);
+            param.Add("presult", OracleDbType.RefCursor,ParameterDirection.Output);
+
+            string spName = _appSettings.DbPrefixCmisReporting +"rsp_get_branch_wise_suspense_pos";
+
+            //var resultSet = _dbConnectionCmisReporting.Db
+            //   .Query<dynamic>(spName, param, commandType: CommandType.StoredProcedure).ToList();
+            var resultSet = _dbConnectionCmisReporting.Db
+                .Query<dynamic>(spName, param, commandType: CommandType.StoredProcedure).ToList();
+
+            //var resultSet = await _dbConnectionCmisReporting.Db.QueryAsync<BranchWiseSuspensePositionModel>(
+            //    spName,
+            //    param,
+            //    commandType: CommandType.StoredProcedure
+            //);
+
+
+            var result = resultSet.Select(row =>
+            {
+                var data = (IDictionary<string, object>)row;
+
+                object? GetValue(string column)
+                {
+                    return data.TryGetValue(column, out var value)
+                        && value != null
+                        && value != DBNull.Value
+                            ? value
+                            : null;
+                }
+
+                return new BranchWiseSuspensePositionModel
+                {
+                    Serial = Convert.ToInt32(GetValue("SERIAL")),
+                    BranchId = GetValue("BRANCH_ID")?.ToString(),
+                    BranchNm = GetValue("BRANCH_NM")?.ToString(),
+                    AccountNo = GetValue("ACCOUNT_NO")?.ToString(),
+                    AccountTitle = GetValue("ACCOUNT_TITLE")?.ToString(),
+                    ClosingOsBalCcy = GetValue("CLOSING_OS_BAL_CCY") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("CLOSING_OS_BAL_CCY")) / Lakh,
+                    ExpiryDt = GetValue("EXPIRY_DT") == null
+                        ? null
+                        : Convert.ToDateTime(GetValue("EXPIRY_DT")),
+                    ClosingIntSusBalCcy = GetValue("CLOSING_INT_SUS_BAL_CCY") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("CLOSING_INT_SUS_BAL_CCY")) / Lakh
+                };
+            }).ToList();
+
+            return result;
+        }
+
+        public async Task<IEnumerable<LoanDisbursementPositionModel>> GetLoanDisbursementPosition(string transDate, string branchId)
+        {
+            var param = new OracleDynamicParameters();
+
+            param.Add("ptrans_date", OracleDbType.Varchar2, ParameterDirection.Input, transDate);
+            param.Add("pbranch_id", OracleDbType.Varchar2, ParameterDirection.Input, branchId);
+            param.Add("presult", OracleDbType.RefCursor, ParameterDirection.Output);
+
+            string spName = _appSettings.DbPrefixCmisReporting + "rsp_get_branch_ws_disbursement_pos";
+
+            var resultSet = _dbConnectionCmisReporting.Db
+                .Query<dynamic>(spName, param, commandType: CommandType.StoredProcedure).ToList();
+
+
+            var result = resultSet.Select(row =>
+            {
+                var data = (IDictionary<string, object>)row;
+
+                object? GetValue(string column)
+                {
+                    return data.TryGetValue(column, out var value)
+                        && value != null
+                        && value != DBNull.Value
+                            ? value
+                            : null;
+                }
+
+                return new LoanDisbursementPositionModel
+                {
+                    Serial = Convert.ToInt32(GetValue("SERIAL")),
+                    BranchId = GetValue("BRANCH_ID")?.ToString(),
+                    BranchName = GetValue("BRANCH_NM")?.ToString(),
+                    AccountNo = GetValue("ACCOUNT_NO")?.ToString(),
+                    AccountTitle= GetValue("ACCOUNT_TITLE")?.ToString(),
+                    LoanType = GetValue("PRODUCT_NM")?.ToString(),
+                    DisbursementDate = GetValue("DISBURSEMENT_DT") == null
+                        ? null
+                        : Convert.ToDateTime(GetValue("DISBURSEMENT_DT")),
+                    DisbursementAmount = GetValue("DISBURSE_AMT") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("DISBURSE_AMT")) / Lakh,
+                    LoanTenure = GetValue("LOAN_TENOR").ToString(),
+                    ExpiryDate = GetValue("EXPIRY_DT") == null
+                        ? null
+                        : Convert.ToDateTime(GetValue("EXPIRY_DT")),
+                    RepaymentFrequency = GetValue("INSTALL_FREQUENCY")?.ToString(),
+                    EmiAmount = GetValue("INSTALL_AMT") == null
+                        ? null
+                        : Convert.ToDecimal(GetValue("INSTALL_AMT")) / Lakh,
+                    MoratoriumMonth = Convert.ToInt32(GetValue("NO_OF_GRACE_PERIOD")),
+                    ConvertedFromAnotherLoan = GetValue("CONVERTED_ACC")?.ToString() ?? "NO"
+                };
+            }).ToList();
+
+            return result;
+        }
+
+        #endregion Details Part
     }
 }

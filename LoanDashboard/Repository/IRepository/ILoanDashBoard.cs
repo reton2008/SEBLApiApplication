@@ -15,5 +15,9 @@ namespace LoanDashboard.Repository.IRepository
         Task<IEnumerable<TopBranchWithHighestOverdueModel>> GetTopBranchWithHighestOverdueAsync( string transDate, string topNo);
         Task<IEnumerable<ClientListHavingOverdueModel>> GetBranchWiseClientListHavingOverdue(string transDate, string branchId);
         Task<IEnumerable<RescheduledClientListHavingOverdueModel>> GetBranchWiseRescheduledClientListHavingOverdue(string transDate, string branchId, int overdueFlag, int unclassifiedFlag);
+        Task<IEnumerable<RecoveryPositionModel>> GetBranchWiseRecoveryPosition(string transDate, string branchId, int? optionFlag);
+        Task<IEnumerable<BranchWiseSuspensePositionModel>> GetBranchWiseSuspensePosition(string transDate,string branchId, int? optionFlag);
+
+        Task<IEnumerable<LoanDisbursementPositionModel>> GetLoanDisbursementPosition(string transDate, string branchId);
     }
 }
